@@ -1,43 +1,37 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('southsidediner.net', () => {
-  test('home: hero cooks the griddle and flips to "Order\'s up"', async ({ page }) => {
+  test('home: the hero plays the original film on a loop, with a pause button', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Rise and shine');
-    const griddle = page.locator('[data-griddle]');
-    await expect(griddle.locator('canvas').first()).toHaveClass(/opacity-100/);
-    // Sweep the spatula across the griddle in rows until it's done.
-    const box = (await griddle.boundingBox())!;
-    for (let r = 0; r < 8; r++) {
-      const y = box.y + (r + 0.5) * (box.height / 8);
-      await page.mouse.move(box.x + 5, y);
-      for (let x = 5; x < box.width; x += 40) await page.mouse.move(box.x + x, y);
-    }
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Come and get it', { timeout: 8000 });
-    await expect(page.getByText(/^Order's up: .+\.$/)).toBeVisible();
-    await page.getByRole('button', { name: /Next dish/ }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rise and shine');
-    // "Cook it for me" also finishes.
-    await page.getByRole('button', { name: 'Cook it for me' }).click();
-    await expect(page.getByText('Cooked', { exact: true })).toBeVisible({ timeout: 8000 });
+    const video = page.locator('[data-hero-video] video');
+    await expect(video).toHaveAttribute('poster', '/video/hero-poster.jpg');
+    const state = () => video.evaluate((v: HTMLVideoElement) => ({ t: v.currentTime, paused: v.paused, muted: v.muted, loop: v.loop }));
+    // Autoplays muted and loops.
+    await expect.poll(async () => (await state()).t, { timeout: 10_000 }).toBeGreaterThan(0.5);
+    expect(await state()).toMatchObject({ paused: false, muted: true, loop: true });
+    // Pause / play.
+    await page.getByRole('button', { name: 'Pause the background video' }).click();
+    await expect.poll(async () => (await state()).paused).toBe(true);
+    await page.getByRole('button', { name: 'Play the background video' }).click();
+    await expect.poll(async () => (await state()).paused).toBe(false);
+    // The order button and menu link are reachable over the film.
+    await expect(page.locator('[data-hero-video] ~ div').getByRole('link', { name: /Order online/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'See the menu' })).toHaveAttribute('href', '/menu');
     expect(errors.filter((e) => !/favicon/i.test(e))).toEqual([]);
   });
 
-  test('home: the griddle starts a steaming spot by itself, with a "cook here" tag', async ({ page }) => {
+  test('home: with reduced motion the film stays still', async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
     await page.goto('/');
-    // No interaction yet: a starter patch cooks on its own and the tag appears.
-    await expect(page.getByText(/\d+% cooked/)).not.toHaveText('0% cooked', { timeout: 8000 });
-    const tag = page.locator('.griddle-hint');
-    await expect(tag).toContainText('Run the spatula here');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rise and shine'); // nothing "done" yet
-    // The visitor takes over: the tag gets out of the way.
-    const box = (await page.locator('[data-griddle]').boundingBox())!;
-    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.3);
-    await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.35);
-    await expect(tag).toHaveCount(0);
+    const video = page.locator('[data-hero-video] video');
+    await expect(page.getByRole('button', { name: 'Play the background video' })).toBeVisible();
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await ctx.close();
   });
 
   test('From the kitchen: the strip revolves, takes the arrows, and opens the viewer', async ({ page }) => {
@@ -197,16 +191,17 @@ test.describe('southsidediner.net', () => {
     expect(JSON.parse(ld!)['@type']).toBe('Restaurant');
   });
 
-  test('phone: mobile nav opens, hero takes a drag', async ({ browser }) => {
+  test('phone: mobile nav opens; the film sits above the headline, not under it', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await ctx.newPage();
     await page.goto('/');
     await page.getByRole('button', { name: 'Open menu' }).click();
     await expect(page.getByRole('navigation', { name: 'Mobile' })).toBeVisible();
     await page.getByRole('button', { name: 'Close menu' }).click();
-    const box = (await page.locator('[data-griddle]').boundingBox())!;
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-    await expect(page.getByText(/\d+% cooked/)).not.toHaveText('0% cooked');
+    const film = (await page.locator('[data-hero-video]').boundingBox())!;
+    const h1 = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
+    expect(film.width).toBe(390);
+    expect(h1.y).toBeGreaterThanOrEqual(film.y + film.height - 1);
     await ctx.close();
   });
 

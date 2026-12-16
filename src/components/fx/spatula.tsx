@@ -2,11 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 
-// The pointer is a chrome dot with a neon halo that becomes a spatula over the griddle,
-// a counter bell over "order" buttons, and a handset over phone numbers. Fine-pointer
-// devices only; touch screens never see it (the hero takes a drag gesture instead).
+// The pointer is a chrome dot with a neon halo that becomes a counter bell over "order"
+// buttons and a handset over phone numbers. Fine-pointer devices only.
 
-type Mode = 'dot' | 'spatula' | 'bell' | 'phone';
+type Mode = 'dot' | 'bell' | 'phone';
 
 export function Spatula() {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,8 +20,7 @@ export function Spatula() {
       tx = e.clientX; ty = e.clientY;
       const t = e.target as HTMLElement | null;
       if (!t) return;
-      if (t.closest('[data-griddle]')) setMode('spatula');
-      else if (t.closest('[data-akelt-order], [data-bell]')) setMode('bell');
+      if (t.closest('[data-akelt-order], [data-bell]')) setMode('bell');
       else if (t.closest('a[href^="tel:"]')) setMode('phone');
       else setMode('dot');
     };

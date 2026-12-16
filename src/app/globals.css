@@ -185,10 +185,3 @@ body {
 @media (max-width: 767px) {
   html[data-bar-up] .nav-order { display: none; }
 }
-
-/* Griddle hero "cook here" tag: fades in once the starter spot has cooked; wording per pointer. */
-@keyframes griddle-hint-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.griddle-hint { animation: griddle-hint-in .6s ease 1.7s both; }
-.hint-coarse { display: none; }
-@media (pointer: coarse) { .hint-fine { display: none; } .hint-coarse { display: inline; } }
-@media (prefers-reduced-motion: reduce) { .griddle-hint { animation: none; } }

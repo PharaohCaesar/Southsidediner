@@ -7,7 +7,7 @@ const btn = 'flex min-h-[56px] flex-1 flex-col items-center justify-center gap-1
 
 /**
  * Phone-only "Call · Order · Directions" bar pinned to the bottom of the screen (thumb
- * reach). It slides up once you've scrolled past the hero, so it never covers the griddle
+ * reach). It slides up once you've scrolled past the hero, so it never covers the hero
  * or the hero's own buttons; while it's up the nav hides its own Order button (globals.css).
  * Desktop has these in the nav instead.
  */

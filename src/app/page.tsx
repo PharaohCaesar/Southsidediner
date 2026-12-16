@@ -1,4 +1,4 @@
-import { GriddleHero } from '@/components/hero/griddle-hero';
+import { VideoHero } from '@/components/hero/video-hero';
 import { KitchenGallery } from '@/components/home/kitchen-gallery';
 import { StoryStrip } from '@/components/home/story-strip';
 import { ChromeDivider } from '@/components/chrome-divider';
@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd />
-      <GriddleHero />
+      <VideoHero />
       <ChromeDivider />
       <StoryStrip />
       <ChromeDivider />

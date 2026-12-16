@@ -33,7 +33,7 @@ UnifrakturMaguntia = press-archive masthead).
 
 ## Routes
 
-`/` (griddle hero → story + awards + press → "From the kitchen" photo gallery → mint visit band with the live open state
+`/` (video hero → story + awards + press → "From the kitchen" photo gallery → mint visit band with the live open state
 → receipt footer; the split-flap board was removed 2026-10-26 at JP's request) · `/menu` (Akelt `/api/menu`, prices never stale, every dish opens
 the ordering popup) · `/story` · `/press` (In the news: newsprint archive of awards, On camera, In print, Stacker) · `/jobs` (application → `/api/jobs`) · `/contact` (map, hours,
 form → `/api/contact`); both forms deliver to the **Akelt inbox** (`AKELT_INBOX_KEY`, `lib/inbox.ts`) AND
@@ -41,23 +41,16 @@ email (Resend), success when either lands, 503 only when neither is configured �
 
 ## Effects (all built)
 
-- **Griddle hero** `components/hero/griddle-hero.tsx`: raw frame on a canvas over its cooked twin;
-  hover (desktop) or drag (touch) erases with a soft brush; a 64×36 grid computes "% cooked";
-  at 70% the rest sizzles through, the headline swaps to "Come and get it" + "Order's up: <dish>.";
-  steam particles rise wherever you've cooked; "Cook it for me" / "Next dish →".
-  **Starter spot:** ~0.65 s after the dish appears, a small spiral cooks through at the dish's `spot`
-  (GRIDDLE in site.ts, fractions of the image, chosen for a strong raw→cooked change and clear of the
-  desktop headline), thick steam keeps rising from it, and a pulsing "Run the spatula here" / "Drag to
-  cook" (touch) tag sits on it until the visitor takes over. Doesn't count as touched, no sound.
-  **Five real dishes rotate** (`GRIDDLE` in `site.ts`: hash, potato pancakes, sweet/pancakes +
-  French toast, gyro, chorizo), next one per visit (localStorage `ssd.dish`), chosen client-side so
-  there's no hydration mismatch. Masters `assets-src/griddle-<slug>-{raw,cooked}.jpg` (AI, GPT Image
-  2.5 via Higgsfield, dish photos from the Dropbox as references; raw derived from cooked with "keep
-  camera identical") → `npm run images` → `public/images/griddle-<slug>-*.webp` (+ `-1280` for phones).
-  **Phones:** the photo is a 4:3 frame with the copy + buttons BELOW it (nothing covers the food);
-  from `sm` up the copy overlays the photo. Replace with real tripod pairs when shot (same filenames).
-- **Spatula cursor** `fx/spatula.tsx`: chrome dot + neon halo; spatula over the griddle, counter
-  bell over order buttons, handset over phone links. Fine-pointer devices only.
+- **Video hero** `components/hero/video-hero.tsx`: the original Southside film from the old Webflow site
+  (sandwich board out front, the griddle, plates going out) as a silent looping background, back by JP's
+  request on 2026-12-16 (it replaced the interactive griddle, which is in git history before that date).
+  `public/video/hero.mp4` (H.264, 3.4 MB) + `hero.webm` (VP9 fallback) + `hero-poster.jpg`, re-encoded from
+  Webflow's copy and **trimmed to 0.05–30.7 s**: the source fades from a black frame and ends on a white
+  logo card that would flash under the white headline every loop. Autoplay muted / loop / playsInline;
+  pause button (top-right); paused under reduced motion. Phones: 16:9 frame with the copy below it;
+  from `sm` up full-height with the copy overlaid. Buttons: Order online + See the menu.
+- **Spatula cursor** `fx/spatula.tsx`: chrome dot + neon halo; counter bell over order buttons, handset
+  over phone links. Fine-pointer devices only.
 - **Phone action bar** `action-bar.tsx`: Call · Order online · Directions pinned to the bottom on
   phones, slides up after the hero; while it's up the nav hides its own Order button
   (`html[data-bar-up]`). Footer is padded so the bar never covers it. Not shown from `md` up.
@@ -78,9 +71,7 @@ email (Resend), success when either lands, 503 only when neither is configured �
   pill with a service bell (matches the nav + phone bar), **starburst** badges,
   **polaroids** + Kodachrome filter, CSS **steam**, **milkshake** scroll progress,
   **receipt** footer printing line by line.
-- **Sound** `fx/sound.tsx`: only the griddle sizzle (Web Audio, no files) while the visitor cooks. Always on;
-  browsers allow it after a tap/click (a touch drag counts, hover doesn't). The bell and the nav sound toggle
-  were removed (JP, 2026-10-26); `[data-bell]` now only switches the spatula cursor to the bell icon.
+- **No sound** anywhere on the site (the bell, toggle and griddle sizzle are all gone).
 - **Live open/closed** `open-now.tsx` from Akelt `/api/site` (honours "Closed today").
 
 ## Current state (2026-10-26)
@@ -106,11 +97,13 @@ Google Business Profile hours check.
 ## Next up
 
 1. Vercel project + env (Akelt origin, site URL, Resend keys), then DNS cut-over from Webflow.
-2. Shoot the real griddle pair on a tripod (raw → cooked, same frame) and drop into `assets-src/`.
-3. Cut the 2018 film into a "33 seconds inside Southside" section + 3–5 s micro-loops (see notes).
-4. ~~Specials board~~ — dropped entirely (2026-10-26): the board is off the site and the Akelt specials
+2. ~~Griddle photos~~ — the interactive griddle was replaced by the original film (2026-12-16).
+3. ✅ The 2018 film is the hero again (trimmed loop, see Effects).
+4. **Next.js security update:** 16.4.3 is flagged by `npm audit` (moderate; fixed in 16.4.5+ / 16.5.x).
+   `next dev` halts on alternate starts with an upgrade notice until it's updated. Ask JP before bumping.
+5. ~~Specials board~~ — dropped entirely (2026-10-26): the board is off the site and the Akelt specials
    editor was removed before it ever shipped.
-5. DNS cut-over: move southsidediner.net from Webflow to Vercel; keep the redirects above.
+6. DNS cut-over: move southsidediner.net from Webflow to Vercel; keep the redirects above.
 
 ## Hard-won lessons
 

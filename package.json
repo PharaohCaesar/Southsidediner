@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "images": "node scripts/prep-images.mjs",
     "up": "git pull --rebase --autostash && npm install",
     "save": "git add -A && git commit -m \"wip: session save\" && git push"
   },
