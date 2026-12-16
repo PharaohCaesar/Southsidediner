@@ -172,9 +172,28 @@ body {
 .animate-rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
 .spin-slow { animation: spin-slow 40s linear infinite; }
 
-/* Custom cursor: hidden only where the spatula takes over (pointer devices). */
+/* Diner cursors (chrome dot; bell over order buttons; handset over phone numbers). Real cursor
+   images drawn by the operating system, so they move with the mouse with zero lag (the old
+   JavaScript-drawn pointer always trailed it). Each line falls back to the normal cursor. */
 @media (hover: hover) and (pointer: fine) {
-  html.has-spatula, html.has-spatula a, html.has-spatula button, html.has-spatula label { cursor: none; }
+  html {
+    cursor: url(/cursors/dot.png) 16 16, auto;
+    cursor: image-set(url(/cursors/dot.png) 1x, url(/cursors/dot@2x.png) 2x) 16 16, auto;
+  }
+  a[href], button:not(:disabled), [role="button"], label, summary, select {
+    cursor: url(/cursors/link.png) 16 16, pointer;
+    cursor: image-set(url(/cursors/link.png) 1x, url(/cursors/link@2x.png) 2x) 16 16, pointer;
+  }
+  /* `a[...]` so it outranks the general link rule above (order buttons are links). */
+  a[data-akelt-order], a[data-bell], [data-akelt-order], [data-bell] {
+    cursor: url(/cursors/bell.png) 4 4, pointer;
+    cursor: image-set(url(/cursors/bell.png) 1x, url(/cursors/bell@2x.png) 2x) 4 4, pointer;
+  }
+  a[href^="tel:"] {
+    cursor: url(/cursors/phone.png) 4 4, pointer;
+    cursor: image-set(url(/cursors/phone.png) 1x, url(/cursors/phone@2x.png) 2x) 4 4, pointer;
+  }
+  input:not([type=checkbox]):not([type=radio]):not([type=submit]), textarea { cursor: text; }
 }
 
 @media (prefers-reduced-motion: reduce) {

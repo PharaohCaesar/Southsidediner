@@ -3,7 +3,6 @@ import { Anton, Barlow, Kalam, Pacifico, Special_Elite } from 'next/font/google'
 import './globals.css';
 import { SITE } from '@/lib/site';
 import { SmoothScroll } from '@/components/fx/smooth-scroll';
-import { Spatula } from '@/components/fx/spatula';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { AkeltWidget } from '@/components/akelt-widget';
@@ -53,7 +52,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Milkshake />
         <ActionBar />
-        <Spatula />
         <AkeltWidget />
       </body>
     </html>

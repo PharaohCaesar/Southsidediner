@@ -24,6 +24,18 @@ test.describe('southsidediner.net', () => {
     expect(errors.filter((e) => !/favicon/i.test(e))).toEqual([]);
   });
 
+  test('desktop cursors are real cursor images (no lag): dot, ring on links, bell on order, handset on phone', async ({ page }) => {
+    await page.goto('/');
+    const cursorOf = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).cursor);
+    expect(await cursorOf('main p')).toContain('/cursors/dot.png');
+    expect(await cursorOf('a[href="/menu"]')).toContain('/cursors/link.png');
+    expect(await cursorOf('[data-akelt-order]')).toContain('/cursors/bell.png');
+    expect(await cursorOf('a[href^="tel:"]')).toContain('/cursors/phone.png');
+    // No JavaScript-drawn pointer follows the mouse any more.
+    await expect(page.locator('.spatula')).toHaveCount(0);
+    for (const f of ['dot', 'link', 'bell', 'phone']) expect((await page.request.get(`/cursors/${f}@2x.png`)).ok()).toBe(true);
+  });
+
   test('home: with reduced motion the film stays still', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await ctx.newPage();

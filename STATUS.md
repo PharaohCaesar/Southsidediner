@@ -49,8 +49,11 @@ email (Resend), success when either lands, 503 only when neither is configured �
   logo card that would flash under the white headline every loop. Autoplay muted / loop / playsInline;
   pause button (top-right); paused under reduced motion. Phones: 16:9 frame with the copy below it;
   from `sm` up full-height with the copy overlaid. Buttons: Order online + See the menu.
-- **Spatula cursor** `fx/spatula.tsx`: chrome dot + neon halo; counter bell over order buttons, handset
-  over phone links. Fine-pointer devices only.
+- **Diner cursors** (CSS in `globals.css`, images in `public/cursors/`, 1x + @2x PNG): chrome dot with a
+  neon glow; neon ring on links/buttons; counter bell on order buttons; handset on phone links. **Native
+  cursor images**, so zero lag: the old JS-drawn follower (`fx/spatula.tsx`, eased toward the mouse each
+  frame) was removed 2026-12-16 because it lagged. Fine-pointer devices only; each falls back to the
+  normal cursor. Sources are the SVGs these PNGs were rendered from (git history of this commit's message).
 - **Phone action bar** `action-bar.tsx`: Call · Order online · Directions pinned to the bottom on
   phones, slides up after the hero; while it's up the nav hides its own Order button
   (`html[data-bar-up]`). Footer is padded so the bar never covers it. Not shown from `md` up.
@@ -111,6 +114,7 @@ Google Business Profile hours check.
 
 ## Hard-won lessons
 
+- **A JS-drawn cursor always lags** (at least a frame, more with easing). Use real `cursor: url()` images.
 - **Pointer capture steals clicks.** `setPointerCapture` on the griddle during pointerdown made the
   click land on the griddle, so "Order online" / "Start over" inside the hero never fired on desktop.
   Only capture for touch/pen, and never when the pointerdown target is a link or button.
