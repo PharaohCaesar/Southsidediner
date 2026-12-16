@@ -11,6 +11,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Pin the root so Turbopack never walks up into a parent folder's lockfile (Dropbox layout).
   turbopack: { root: path.join(__dirname) },
+  // No CLI "upgrade reminders" aimed at AI assistants: they halt `next dev` and write standing
+  // instructions into AGENTS.md. Check for advisories with `npm audit` instead.
+  experimental: { agentUpgrade: false },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [{ protocol: 'https', hostname: '**.supabase.co' }],

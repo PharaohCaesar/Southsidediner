@@ -102,6 +102,9 @@ Google Business Profile hours check.
 4. ✅ Next.js 16.4.3 → **16.5.2** (2026-12-16, JP approved): clears the moderate advisories; also dropped
    the unused `sharp` dev dependency (it served the deleted griddle image script) and applied
    `npm audit fix`. `npm audit`: 0 vulnerabilities. tsc, eslint, `next build` and 12/12 e2e green.
+   `next.config.ts` sets `experimental.agentUpgrade: false`: Next 16.5's CLI "upgrade reminders" halt
+   `next dev` and write a block into AGENTS.md telling AI agents to follow them. Check advisories with
+   `npm audit` instead.
 5. ~~Specials board~~ — dropped entirely (2026-10-26): the board is off the site and the Akelt specials
    editor was removed before it ever shipped.
 6. DNS cut-over: move southsidediner.net from Webflow to Vercel; keep the redirects above.
