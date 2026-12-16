@@ -99,8 +99,9 @@ Google Business Profile hours check.
 1. Vercel project + env (Akelt origin, site URL, Resend keys), then DNS cut-over from Webflow.
 2. ~~Griddle photos~~ — the interactive griddle was replaced by the original film (2026-12-16).
 3. ✅ The 2018 film is the hero again (trimmed loop, see Effects).
-4. **Next.js security update:** 16.4.3 is flagged by `npm audit` (moderate; fixed in 16.4.5+ / 16.5.x).
-   `next dev` halts on alternate starts with an upgrade notice until it's updated. Ask JP before bumping.
+4. ✅ Next.js 16.4.3 → **16.5.2** (2026-12-16, JP approved): clears the moderate advisories; also dropped
+   the unused `sharp` dev dependency (it served the deleted griddle image script) and applied
+   `npm audit fix`. `npm audit`: 0 vulnerabilities. tsc, eslint, `next build` and 12/12 e2e green.
 5. ~~Specials board~~ — dropped entirely (2026-10-26): the board is off the site and the Akelt specials
    editor was removed before it ever shipped.
 6. DNS cut-over: move southsidediner.net from Webflow to Vercel; keep the redirects above.
