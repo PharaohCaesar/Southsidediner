@@ -13,6 +13,9 @@ export const SITE = {
   hoursSummary: 'Open every day · 8 AM – 2 PM',
   // Fallback only: the live open/closed state comes from the Akelt feed (/api/site).
   hours: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ day: d, open: '08:00', close: '14:00' })),
+  // Closed every year on these (mirrors Akelt Settings → Holidays & special days).
+  closedHolidays: ['Easter Sunday', 'Thanksgiving', 'Christmas Day'],
+  holidayNote: 'Closed Easter Sunday, Thanksgiving & Christmas Day',
   timezone: 'America/New_York',
   social: {
     facebook: 'https://www.facebook.com/southsidedinerparma',

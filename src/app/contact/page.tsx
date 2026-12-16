@@ -50,6 +50,7 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-2 text-sm font-semibold text-cherry" data-holidays>{SITE.holidayNote}.</p>
             </div>
           </div>
         </div>

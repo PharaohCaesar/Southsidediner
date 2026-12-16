@@ -44,7 +44,7 @@ export function OpenNow({ compact = false }: { compact?: boolean }) {
           </>
         ) : (
           <>
-            <strong className="text-cream">Closed</strong>
+            <strong className="text-cream">{feed!.restaurant.closed_reason ? `Closed for ${feed!.restaurant.closed_reason}` : 'Closed'}</strong>
             <span className="text-white/60">{feed!.restaurant.opens_at ? ` · opens ${feed!.restaurant.opens_at}` : ''}</span>
           </>
         )}

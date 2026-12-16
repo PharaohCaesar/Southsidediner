@@ -12,6 +12,9 @@ export function VisitBand() {
           <h2 id="visit-h" className="font-display text-5xl uppercase leading-[.95] tracking-wide">
             {SITE.hoursSummary}
           </h2>
+          <p className="mt-2 font-display text-lg uppercase tracking-[.14em] text-mustard" data-holidays>
+            {SITE.holidayNote}
+          </p>
           <p className="mt-3 max-w-lg text-lg text-cream/85">
             {SITE.address.line1}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip}. Counter seats, booths, and a
             full pot of coffee waiting.

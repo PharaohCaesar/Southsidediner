@@ -13,6 +13,8 @@ export type SiteFeed = {
     open: boolean;
     opens_at: string | null;
     closes_at: string | null;
+    /** Why it's closed today (a holiday / special day), when it is. Akelt migration 0017+. */
+    closed_reason?: string | null;
   };
   closed: { until: string; message: string | null; text: string } | null;
   popups: unknown[];

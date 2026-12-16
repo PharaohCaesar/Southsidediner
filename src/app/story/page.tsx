@@ -40,7 +40,7 @@ export default function StoryPage() {
           {[
             ['Made from scratch', 'The corned beef hash, the potato pancakes, the sausage gravy, the tzatziki. If it can be made in our kitchen, it is.'],
             ['Ground in-house', 'The coffee is ground here, every morning, and the pot never runs dry.'],
-            ['Open every day', `${SITE.hoursSummary}. Holidays too, unless the board says otherwise.`],
+            ['Open every day', `${SITE.hoursSummary}. ${SITE.holidayNote}.`],
           ].map(([h, b]) => (
             <div key={h} className="rounded-3xl border-2 border-ink/10 bg-white/70 p-6">
               <h2 className="font-display text-3xl uppercase tracking-wide text-ink">{h}</h2>

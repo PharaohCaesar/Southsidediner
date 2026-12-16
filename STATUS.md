@@ -76,6 +76,11 @@ email (Resend), success when either lands, 503 only when neither is configured Â
   **polaroids** + Kodachrome filter, CSS **steam**, **milkshake** scroll progress,
   **receipt** footer printing line by line.
 - **No sound** anywhere on the site (the bell, toggle and griddle sizzle are all gone).
+- **Holiday closures** (JP 2026-12-16): closed Easter Sunday, Thanksgiving & Christmas Day. `SITE.closedHolidays` /
+  `SITE.holidayNote` in site.ts drive the visit band, contact hours, /story, the receipt footer and JSON-LD
+  `specialOpeningHoursSpecification` (this year + next, dates from `lib/holidays.ts`). The live state comes from
+  Akelt (Settings â†’ Holidays & special days, migration 0017): the open-now pill reads "Closed for Christmas Day".
+  Keep site.ts in step with Akelt's settings if the holidays change.
 - **Live open/closed** `open-now.tsx` from Akelt `/api/site` (honours "Closed today").
 
 ## Current state (2026-10-26)

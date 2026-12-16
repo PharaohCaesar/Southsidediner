@@ -1,4 +1,5 @@
 import { AWARDS, SITE } from '@/lib/site';
+import { HOLIDAY_DATE } from '@/lib/holidays';
 
 /** Restaurant structured data. Hours mirror SITE.hours; the live state lives in Akelt. */
 export function JsonLd() {
@@ -30,6 +31,13 @@ export function JsonLd() {
       opens: h.open,
       closes: h.close,
     })),
+    // Holiday closures for this year and next (a closed day = opens and closes at 00:00).
+    specialOpeningHoursSpecification: [0, 1].flatMap((n) =>
+      SITE.closedHolidays.map((name) => {
+        const date = HOLIDAY_DATE[name](new Date().getFullYear() + n);
+        return { '@type': 'OpeningHoursSpecification', name, validFrom: date, validThrough: date, opens: '00:00', closes: '00:00' };
+      })
+    ),
     hasMenu: `${SITE.url}/menu`,
     potentialAction: { '@type': 'OrderAction', target: SITE.akeltOrigin },
     sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.yelp],

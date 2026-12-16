@@ -124,6 +124,14 @@ test.describe('southsidediner.net', () => {
     await expect(page.locator('#board-h')).toHaveCount(0); // the split-flap board is gone
     const visit = page.locator('section', { has: page.locator('#visit-h') });
     await expect(visit.getByRole('status')).toContainText(/Open now|Closed|Opens|8 AM/);
+    await expect(visit.locator('[data-holidays]')).toHaveText('Closed Easter Sunday, Thanksgiving & Christmas Day');
+    // Structured data lists the holiday closures (this year and next) for Google.
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent()) ?? '{}');
+    const closures = ld.specialOpeningHoursSpecification as { name: string; validFrom: string; opens: string; closes: string }[];
+    expect(closures).toHaveLength(6);
+    const y = new Date().getFullYear();
+    expect(closures).toContainEqual(expect.objectContaining({ name: 'Christmas Day', validFrom: `${y}-12-25`, opens: '00:00', closes: '00:00' }));
+    expect(new Set(closures.map((c) => c.name))).toEqual(new Set(['Easter Sunday', 'Thanksgiving', 'Christmas Day']));
     await expect(page.getByRole('heading', { name: 'From the kitchen' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /A real diner/ })).toBeVisible();
     await page.getByLabel('Receipt with address and hours').scrollIntoViewIfNeeded();
