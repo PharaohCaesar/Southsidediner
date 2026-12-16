@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="chromeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c9ced4"/><stop offset=".55" stop-color="#f5f7f9"/><stop offset="1" stop-color="#7d858d"/></linearGradient>
+    <radialGradient id="chrome" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#b8c0c8"/><stop offset="1" stop-color="#6b727a"/></radialGradient>
+  </defs>
+  <g transform="translate(5 5) scale(.42)">
+    <ellipse cx="32" cy="50" rx="24" ry="6" fill="#6b727a" stroke="#2a2e33" stroke-width="2"/>
+    <path d="M12 46 Q32 10 52 46 Z" fill="url(#chromeG)" stroke="#2a2e33" stroke-width="2.4"/>
+    <circle cx="32" cy="25" r="5" fill="#c8102e" stroke="#2a2e33" stroke-width="1.6"/>
+  </g>
+  <circle cx="4" cy="4" r="3.4" fill="url(#chrome)" stroke="#ff2f6d" stroke-width="1.2"/>
+</svg>

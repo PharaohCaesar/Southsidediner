@@ -53,7 +53,8 @@ email (Resend), success when either lands, 503 only when neither is configured �
   neon glow; neon ring on links/buttons; counter bell on order buttons; handset on phone links. **Native
   cursor images**, so zero lag: the old JS-drawn follower (`fx/spatula.tsx`, eased toward the mouse each
   frame) was removed 2026-12-16 because it lagged. Fine-pointer devices only; each falls back to the
-  normal cursor. Sources are the SVGs these PNGs were rendered from (git history of this commit's message).
+  normal cursor. Editable sources: `assets-src/cursors/*.svg` (32×32; render each to PNG at 1x and 2x with
+  a transparent background; hotspots: dot/link 16 16, bell/phone 4 4).
 - **Phone action bar** `action-bar.tsx`: Call · Order online · Directions pinned to the bottom on
   phones, slides up after the hero; while it's up the nav hides its own Order button
   (`html[data-bar-up]`). Footer is padded so the bar never covers it. Not shown from `md` up.
