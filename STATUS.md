@@ -33,7 +33,7 @@ UnifrakturMaguntia = press-archive masthead).
 
 ## Routes
 
-`/` (video hero → story + awards + press → "From the kitchen" photo gallery → mint visit band with the live open state
+`/` (video hero → story + awards + press → "From the kitchen" photo gallery → cherry-red visit band (was mint; JP 2026-12-16) with the live open state
 → receipt footer; the split-flap board was removed 2026-10-26 at JP's request) · `/menu` (Akelt `/api/menu`, prices never stale, every dish opens
 the ordering popup) · `/story` · `/press` (In the news: newsprint archive of awards, On camera, In print, Stacker) · `/jobs` (application → `/api/jobs`) · `/contact` (map, hours,
 form → `/api/contact`); both forms deliver to the **Akelt inbox** (`AKELT_INBOX_KEY`, `lib/inbox.ts`) AND
